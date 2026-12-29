@@ -1,4 +1,4 @@
-package com.github.enr.system;
+package io.github.enr.system;
 
 import java.util.Properties;
 

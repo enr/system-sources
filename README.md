@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/enr/system-sources/workflows/CI/badge.svg)
 
-[![](https://jitpack.io/v/enr/system-sources.svg)](https://jitpack.io/#enr/system-sources)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.enr/system-sources)](https://central.sonatype.com/artifact/io.github.enr/system-sources)
 
 Java library providing components to access environment-based resources such as system properties, environment variables, and date/time sources.
 
@@ -63,26 +63,21 @@ ComponentUsingDateTime componentInTest = new ComponentUsingDateTime(dts);
 
 To get this project into your build:
 
-Add the JitPack repository to your build file
-
-```xml
-<repositories>
-  <repository>
-      <id>jitpack.io</id>
-      <url>https://jitpack.io</url>
-  </repository>
-</repositories>
-```
-
-Add the dependency
-
 ```xml
 <dependency>
-    <groupId>com.github.enr</groupId>
+    <groupId>io.github.enr</groupId>
     <artifactId>system-sources</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
 </dependency>
 ```
+
+### Upgrading from 0.2.x
+
+Versions up to 0.2.1 are available only from JitPack, as `com.github.enr:system-sources`.
+Since 0.3.0 the library is on Maven Central with a new groupId and new packages:
+
+- groupId: `com.github.enr` is now `io.github.enr`
+- package: `com.github.enr.system` is now `io.github.enr.system`
 
 ## Development
 

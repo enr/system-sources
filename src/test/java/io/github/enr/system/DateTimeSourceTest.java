@@ -1,4 +1,4 @@
-package com.github.enr.system;
+package io.github.enr.system;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.with;
