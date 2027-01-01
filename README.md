@@ -71,14 +71,6 @@ To get this project into your build:
 </dependency>
 ```
 
-### Upgrading from 0.2.x
-
-Versions up to 0.2.1 are available only from JitPack, as `com.github.enr:system-sources`.
-Since 0.3.0 the library is on Maven Central with a new groupId and new packages:
-
-- groupId: `com.github.enr` is now `io.github.enr`
-- package: `com.github.enr.system` is now `io.github.enr.system`
-
 ## Development
 
 Build:
