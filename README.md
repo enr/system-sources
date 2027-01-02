@@ -47,21 +47,17 @@ DateTimeSource dts = DateTimeSource.actual();
 ComponentUsingDateTime componentInApp = new ComponentUsingDateTime(dts);
 ```
 
-A mock implementation of `DateTimeSource` is provided to `ComponentUsingDateTime` for testing purposes.
-
-This mock returns a fixed date and time, ensuring predictable test results:
+In tests `ComponentUsingDateTime` receives a source with a fixed date and time, ensuring predictable results:
 
 ```java
-DateTimeSource dts = new DateTimeSource() {
-  @Override
-  public LocalDateTime nowAsLocalDateTime() {
-    return LocalDateTime.of(2020, 1, 1, 0, 0);
-  }
-};
+DateTimeSource dts = DateTimeSource.fixed(LocalDateTime.of(2020, 1, 1, 0, 0));
 ComponentUsingDateTime componentInTest = new ComponentUsingDateTime(dts);
 ```
 
-The methods of `DateTimeSource` are independent: override all those your component uses, the others keep returning the
+All the methods of this source return the same moment. `DateTimeSource.of(Clock)` does the same with any
+`java.time.Clock`, for example one in another time zone.
+
+If you implement `DateTimeSource` yourself, override all the methods your component uses: the others keep returning the
 actual date and time.
 
 ## Dependency
