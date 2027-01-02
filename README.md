@@ -6,6 +6,8 @@
 
 Java library providing components to access environment-based resources such as system properties, environment variables, and date/time sources.
 
+Requires Java 25 or later.
+
 Using this library improves the testability of components that depend on these resources.
 
 Instead of accessing system resources directly (e.g., using `System.getenv(key)`), developers use the provided components. This allows for easy mocking of environment data in tests, ensuring predictable and reproducible behavior.
@@ -41,7 +43,7 @@ class ComponentUsingDateTime {
 In an application context the component uses default instance of `DateTimeSource`:
 
 ```java
-DateTimeSource dts = new DateTimeSource() {};
+DateTimeSource dts = DateTimeSource.actual();
 ComponentUsingDateTime componentInApp = new ComponentUsingDateTime(dts);
 ```
 
@@ -55,9 +57,12 @@ DateTimeSource dts = new DateTimeSource() {
   public LocalDateTime nowAsLocalDateTime() {
     return LocalDateTime.of(2020, 1, 1, 0, 0);
   }
-}
+};
 ComponentUsingDateTime componentInTest = new ComponentUsingDateTime(dts);
 ```
+
+The methods of `DateTimeSource` are independent: override all those your component uses, the others keep returning the
+actual date and time.
 
 ## Dependency
 
